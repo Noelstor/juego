@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEDESEM - Cursos Asincrónicos Dinámicos con IA</title>
+    <!-- Incluye Tailwind CSS para un diseño moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para el ícono del asesor de IA -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333; /* Un gris oscuro general para el texto */
+            background-color: #f7f9fc; /* Un fondo muy ligero para todo el cuerpo */
+        }
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* Colores y gradientes personalizados para un aspecto más vívido */
+        .bg-gradient-hero {
+            background: linear-gradient(to right, #1a2a6c, #b21f1f, #fdbb2d); /* Degradado vibrante para el Hero */
+            background-size: 400% 400%; /* Aumenta el tamaño para un movimiento más suave */
+            animation: gradient-animation 20s ease infinite; /* Animación más lenta y suave */
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .text-accent-blue { color: #3b82f6; } /* Azul claro */
+        .text-accent-purple { color: #8b5cf6; } /* Púrpura */
+        .text-accent-red { color: #ef4444; } /* Rojo vivo */
+
+        /* Animaciones de entrada al hacer scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in {
+            opacity: 0;
+            transition: opacity 1s ease-out;
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .scale-in.is-visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Botones con degradado y sombra mejorada */
+        .btn-primary-gradient {
+            background: linear-gradient(to right, #00c853, #6dd5ed); /* Degradado verde a azul claro para botón principal */
+            transition: all 0.4s ease; /* Transición más larga */
+            box-shadow: 0 5px 15px rgba(0, 200, 83, 0.4);
+        }
+        .btn-primary-gradient:hover {
+            transform: translateY(-5px) scale(1.02); /* Más elevación y un poco de escalado */
+            box-shadow: 0 10px 25px rgba(0, 200, 83, 0.7); /* Sombra más pronunciada */
+            background: linear-gradient(to right, #6dd5ed, #00c853); /* Invierte el gradiente al pasar el mouse */
+        }
+
+        .card-button-gradient {
+            background: linear-gradient(to right, #fbbd0a, #f39c12); /* Degradado amarillo/naranja para botones de tarjeta */
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(251, 189, 10, 0.3);
+        }
+        .card-button-gradient:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(251, 189, 10, 0.5);
+            background: linear-gradient(to right, #f39c12, #fbbd0a);
+        }
+
+        .card-hover-effect:hover {
+            transform: translateY(-8px) scale(1.03); /* Más elevación y escalado al pasar el mouse */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); /* Sombra más pronunciada y oscura */
+        }
+
+        /* Animación para enlaces de navegación al pasar el mouse */
+        .nav-link-hover::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #3b82f6; /* Color del subrayado */
+            transition: width 0.3s ease-out;
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+        }
+
+        .nav-link-hover:hover::after {
+            width: 100%;
+        }
+
+        /* Estilos para el botón flotante de IA */
+        .fab-ai {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #FF5733, #FFC300); /* Degradado de colores cálidos */
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        .fab-ai:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Estilos para el modal del asesor de IA */
+        .ai-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .ai-modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .ai-modal-content {
+            background-color: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transform: translateY(-20px);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            position: relative; /* Para el botón de cerrar */
+        }
+        .ai-modal-overlay.show .ai-modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .ai-modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #555;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+        .ai-modal-close:hover {
+            color: #000;
+        }
+
+        .ai-loading-indicator {
+            display: none;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header simplificado con más contraste -->
+    <header class="bg-white shadow-lg py-4">
+        <nav class="container mx-auto flex justify-between items-center px-6 md:px-8">
+            <!-- Logo de SEDESEM con color vibrante -->
+            <div class="flex items-center">
+                <img src="https://placehold.co/40x40/FF5733/FFFFFF?text=S" alt="Logo SEDESEM" class="h-10 w-10 rounded-full mr-2 shadow-md">
+                <span class="text-2xl font-extrabold text-gray-900 tracking-tight">SEDESEM</span>
+            </div>
+            <!-- Menú de Navegación con efecto hover -->
+            <ul class="flex space-x-6 md:space-x-10">
+                <li><a href="#" class="relative text-gray-700 hover:text-accent-blue font-semibold transition-colors duration-200 nav-link-hover">Inicio</a></li>
+                <li><a href="#" class="relative text-gray-700 hover:text-accent-blue font-semibold transition-colors duration-200 nav-link-hover">Nosotros</a></li>
+                <li><a href="#" class="relative text-gray-700 hover:text-accent-blue font-semibold transition-colors duration-200 nav-link-hover">Tienda Virtual</a></li>
+                <li><a href="#" class="relative text-gray-700 hover:text-accent-blue font-semibold transition-colors duration-200 nav-link-hover">Servicios</a></li>
+                <li><a href="#" class="relative text-gray-700 hover:text-accent-blue font-semibold transition-colors duration-200 nav-link-hover">Publicaciones</a></li>
+                <li><a href="#" class="relative text-gray-700 hover:text-accent-blue font-semibold transition-colors duration-200 nav-link-hover">Aula Virtual</a></li>
+                <li><a href="#" class="relative text-gray-700 hover:text-accent-blue font-semibold transition-colors duration-200 nav-link-hover">Contáctanos</a></li>
+                <li><a href="#" class="relative text-accent-blue font-bold border-b-2 border-accent-blue pb-1 transition-colors duration-200">Cursos Asincrónicos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Sección Hero (Superior) - Fondo degradado y texto impactante -->
+    <section class="bg-gradient-hero text-white py-24 md:py-32 text-center shadow-inner">
+        <div class="container mx-auto px-6">
+            <h1 class="text-5xl md:text-6xl font-extrabold mb-6 leading-tight drop-shadow-lg animate-on-scroll fade-in">Aprende cuando quieras, donde quieras.</h1>
+            <p class="text-xl md:text-2xl lg:text-3xl mb-10 opacity-90 drop-shadow-md animate-on-scroll fade-in" style="transition-delay: 0.2s;">Cursos asincrónicos disponibles para ti desde ahora.</p>
+            <a href="#cursos" class="inline-block btn-primary-gradient text-white font-bold py-4 px-10 rounded-full text-lg uppercase tracking-wide animate-on-scroll scale-in" style="transition-delay: 0.4s;">
+                VER TODOS LOS CURSOS
+            </a>
+        </div>
+    </section>
+
+    <!-- Sección de Introducción a los cursos - más impactante y animada -->
+    <section class="bg-white py-16 md:py-20 text-center shadow-inner-top">
+        <div class="container mx-auto px-6 animate-on-scroll">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">Elige el curso que te llevará al <span class="text-accent-red">siguiente nivel</span>.</h2>
+            <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">Explora nuestra amplia variedad de programas diseñados para tu crecimiento profesional y personal.</p>
+        </div>
+    </section>
+
+    <!-- Sección de Tarjetas de Cursos - Rediseñadas para ser más atractivas y animadas -->
+    <section id="cursos" class="py-16 md:py-20 bg-gray-100">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+
+            <!-- Tarjeta de Curso 1 -->
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden card-hover-effect animate-on-scroll scale-in">
+                <img src="https://placehold.co/600x400/9b59b6/FFFFFF?text=Planificacion" alt="Curso Planificación del Mantenimiento" class="w-full h-56 object-cover object-center">
+                <div class="p-7 text-center">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3 leading-tight">PLANIFICACIÓN DEL MANTENIMIENTO</h3>
+                    <p class="text-gray-600 text-base mb-5">Garantía de 7 días</p>
+                    <p class="text-4xl font-extrabold text-accent-red mb-7">US$ 50</p>
+                    <button class="w-full card-button-gradient text-white font-bold py-3 px-4 rounded-full text-lg uppercase">
+                        INSCRÍBETE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tarjeta de Curso 2 -->
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden card-hover-effect animate-on-scroll scale-in" style="transition-delay: 0.1s;">
+                <img src="https://placehold.co/600x400/3498db/FFFFFF?text=Supervisores" alt="Curso Formación de Supervisores" class="w-full h-56 object-cover object-center">
+                <div class="p-7 text-center">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3 leading-tight">FORMACIÓN DE SUPERVISORES DE MANTENIMIENTO</h3>
+                    <p class="text-gray-600 text-base mb-5">Garantía de 7 días</p>
+                    <p class="text-4xl font-extrabold text-accent-red mb-7">US$ 40</p>
+                    <button class="w-full card-button-gradient text-white font-bold py-3 px-4 rounded-full text-lg uppercase">
+                        INSCRÍBETE
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tarjeta de Curso 3 -->
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden card-hover-effect animate-on-scroll scale-in" style="transition-delay: 0.2s;">
+                <img src="https://placehold.co/600x400/2ecc71/FFFFFF?text=Calderas" alt="Curso Calderas de Vapor" class="w-full h-56 object-cover object-center">
+                <div class="p-7 text-center">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3 leading-tight">CALDERAS DE VAPOR</h3>
+                    <p class="text-gray-600 text-base mb-5">Garantía de 7 días</p>
+                    <p class="text-4xl font-extrabold text-accent-red mb-7">US$ 45</p>
+                    <button class="w-full card-button-gradient text-white font-bold py-3 px-4 rounded-full text-lg uppercase">
+                        INSCRÍBETE
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sección de Testimonios (ejemplo de sección adicional colorida y animada) -->
+    <section class="bg-gradient-to-r from-purple-600 to-indigo-700 text-white py-20 text-center">
+        <div class="container mx-auto px-6 animate-on-scroll">
+            <h2 class="text-4xl font-extrabold mb-10">Lo que dicen nuestros estudiantes</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-white text-gray-800 p-8 rounded-lg shadow-xl animate-on-scroll scale-in" style="transition-delay: 0.3s;">
+                    <p class="text-lg mb-4 italic">"Los cursos de SEDESEM transformaron mi carrera. La calidad del contenido es inigualable y la modalidad asincrónica me permitió aprender a mi propio ritmo."</p>
+                    <p class="font-bold text-accent-blue">- María G., Ingeniera Industrial</p>
+                </div>
+                <div class="bg-white text-gray-800 p-8 rounded-lg shadow-xl animate-on-scroll scale-in" style="transition-delay: 0.4s;">
+                    <p class="text-lg mb-4 italic">"¡Absolutamente recomendado! La plataforma es muy intuitiva y el soporte técnico es excelente. Pude aplicar lo aprendido desde el primer día."</p>
+                    <p class="font-bold text-accent-blue">- Juan R., Supervisor de Mantenimiento</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página con un toque de color -->
+    <footer class="bg-gray-800 text-white py-8 text-center">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2024 SEDESEM. Todos los derechos reservados.</p>
+            <div class="flex justify-center space-x-6 mt-4">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">Privacidad</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">Términos</a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors duration-200">FAQ</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón Flotante de Asesor de IA -->
+    <button id="fab-ai" class="fab-ai">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <!-- Modal del Asesor de IA -->
+    <div id="ai-modal-overlay" class="ai-modal-overlay">
+        <div class="ai-modal-content">
+            <button id="ai-modal-close" class="ai-modal-close">&times;</button>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Asesor de Cursos con IA ✨</h3>
+            <div class="mb-4">
+                <textarea id="ai-input" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" rows="4" placeholder="¿Qué curso te interesa? ¿Qué necesitas aprender?"></textarea>
+            </div>
+            <button id="ai-ask-button" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-full transition-all duration-300 hover:bg-blue-700">
+                Preguntar
+            </button>
+            <div id="ai-loading-indicator" class="ai-loading-indicator text-center">
+                Pensando...
+            </div>
+            <div id="ai-response" class="mt-6 p-4 bg-gray-100 rounded-lg border border-gray-200 text-gray-700 max-h-60 overflow-y-auto">
+                Aquí verás las recomendaciones de nuestro asesor de IA.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript para las animaciones al hacer scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Dejar de observar una vez que se ha animado
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1 // El elemento se anima cuando el 10% es visible
+            });
+
+            elements.forEach(element => {
+                observer.observe(element);
+            });
+
+            // Lógica para el Asesor de Cursos con IA
+            const fabAi = document.getElementById('fab-ai');
+            const aiModalOverlay = document.getElementById('ai-modal-overlay');
+            const aiModalClose = document.getElementById('ai-modal-close');
+            const aiInput = document.getElementById('ai-input');
+            const aiAskButton = document.getElementById('ai-ask-button');
+            const aiLoadingIndicator = document.getElementById('ai-loading-indicator');
+            const aiResponse = document.getElementById('ai-response');
+
+            // Datos de los cursos disponibles para el LLM
+            const courseData = [
+                { name: "PLANIFICACIÓN DEL MANTENIMIENTO", description: "Aprende las mejores prácticas para planificar y optimizar el mantenimiento industrial, asegurando la eficiencia operativa. Ideal para ingenieros y técnicos.", price: "US$ 50" },
+                { name: "FORMACIÓN DE SUPERVISORES DE MANTENIMIENTO", description: "Desarrolla habilidades de liderazgo y gestión para supervisar equipos de mantenimiento, mejorando la productividad y la seguridad. Dirigido a futuros supervisores.", price: "US$ 40" },
+                { name: "CALDERAS DE VAPOR", description: "Conoce el funcionamiento, operación segura y mantenimiento de calderas de vapor. Esencial para operadores y personal técnico en industrias.", price: "US$ 45" }
+            ];
+
+            // Mostrar el modal al hacer clic en el botón FAB
+            fabAi.addEventListener('click', () => {
+                aiModalOverlay.classList.add('show');
+                aiResponse.textContent = "Aquí verás las recomendaciones de nuestro asesor de IA."; // Reset response
+                aiInput.value = ""; // Clear input
+            });
+
+            // Cerrar el modal al hacer clic en el botón de cerrar o fuera del contenido
+            aiModalClose.addEventListener('click', () => {
+                aiModalOverlay.classList.remove('show');
+            });
+
+            aiModalOverlay.addEventListener('click', (event) => {
+                if (event.target === aiModalOverlay) {
+                    aiModalOverlay.classList.remove('show');
+                }
+            });
+
+            // Función para llamar al API de Gemini con reintentos
+            async function callGeminiAPI(prompt) {
+                let chatHistory = [];
+                chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+                const payload = { contents: chatHistory };
+                const apiKey = ""; // La clave API será proporcionada por Canvas en tiempo de ejecución
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+                let retryCount = 0;
+                const maxRetries = 5;
+                const baseDelay = 1000; // 1 second
+
+                while (retryCount < maxRetries) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (response.status === 429) { // Too Many Requests
+                            const delay = baseDelay * Math.pow(2, retryCount);
+                            console.warn(`Demasiadas solicitudes. Reintentando en ${delay / 1000} segundos...`);
+                            await new Promise(res => setTimeout(res, delay));
+                            retryCount++;
+                            continue;
+                        }
+
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+
+                        const result = await response.json();
+                        if (result.candidates && result.candidates.length > 0 &&
+                            result.candidates[0].content && result.candidates[0].content.parts &&
+                            result.candidates[0].content.parts.length > 0) {
+                            return result.candidates[0].content.parts[0].text;
+                        } else {
+                            throw new Error("Estructura de respuesta inesperada o contenido faltante.");
+                        }
+                    } catch (error) {
+                        console.error("Error al llamar a la API de Gemini:", error);
+                        if (retryCount === maxRetries - 1) {
+                            throw error; // Re-throw error after last retry
+                        }
+                        const delay = baseDelay * Math.pow(2, retryCount);
+                        console.warn(`Error. Reintentando en ${delay / 1000} segundos...`);
+                        await new Promise(res => setTimeout(res, delay));
+                        retryCount++;
+                    }
+                }
+                throw new Error("Se excedió el número máximo de reintentos para la llamada a la API de Gemini.");
+            }
+
+            // Manejar el clic del botón "Preguntar"
+            aiAskButton.addEventListener('click', async () => {
+                const userQuery = aiInput.value.trim();
+                if (!userQuery) {
+                    aiResponse.textContent = "Por favor, escribe tu pregunta.";
+                    return;
+                }
+
+                aiLoadingIndicator.style.display = 'block';
+                aiAskButton.disabled = true; // Desactivar botón durante la carga
+                aiResponse.textContent = ""; // Limpiar respuesta anterior
+
+                try {
+                    // Contexto para el LLM
+                    const contextPrompt = `Eres un asesor de cursos útil y experto de SEDESEM. Tienes acceso a la siguiente información sobre nuestros cursos:\n\n${JSON.stringify(courseData)}\n\nBasado en la pregunta del usuario, proporciona una recomendación de curso o información relevante. Si el usuario pregunta por algo que no está en la lista de cursos disponibles, explícale que solo puedes recomendar los cursos que tenemos listados y sugiere que exploren esas opciones. Sé conciso y amigable. Pregunta del usuario: "${userQuery}"`;
+
+                    const responseText = await callGeminiAPI(contextPrompt);
+                    aiResponse.textContent = responseText;
+                } catch (error) {
+                    console.error("Error al obtener la respuesta de la IA:", error);
+                    aiResponse.textContent = "Lo siento, hubo un error al procesar tu solicitud. Por favor, inténtalo de nuevo más tarde.";
+                } finally {
+                    aiLoadingIndicator.style.display = 'none';
+                    aiAskButton.disabled = false; // Reactivar botón
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
